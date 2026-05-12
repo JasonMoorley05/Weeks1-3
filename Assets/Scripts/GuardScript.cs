@@ -1,0 +1,40 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class GuardScript : MonoBehaviour
+{
+    public Vector3 startValue;
+    public Vector3 endValue;
+
+    public Vector3 currentValue;
+
+    public float duration;
+
+    float progress = 0f;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        progress += Time.deltaTime;
+        //NUMBERS:
+        //currentValue = Mathf.Lerp(startValue, endValue, progress/duration);
+
+        //VECTORS:
+        currentValue = Vector3.Lerp(startValue, endValue, progress/duration);
+
+        transform.position = currentValue;
+
+        if (progress >= duration)
+        {
+            progress = 0f;
+            startValue = endValue;
+            endValue = new Vector3(Random.Range(-9, 9), Random.Range(-5, 5), 0);
+        }
+    }
+}

@@ -32,7 +32,7 @@ public class SquareMover : MonoBehaviour
         }
 
 
-        newPosition.x += speed;
+        newPosition.x += speed * Time.deltaTime;
 
         transform.position = newPosition;
 
